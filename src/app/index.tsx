@@ -1,15 +1,19 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        Hello, React Native! 🚀
-      </Text>
+      <Text style={styles.title}>Home Screen</Text>
 
-      <Text style={styles.subtitle}>
-        My first mobile application.
-      </Text>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push('/mainmenu')}
+      >
+        <Text style={styles.buttonText}>
+          Open Main Menu
+        </Text>
+      </Pressable>
     </View>
   );
 }
@@ -17,18 +21,22 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
-    alignItems: 'center',
     justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#101827',
   },
   title: {
-    color: '#ffffff',
-    fontSize: 26,
-    fontWeight: 'bold',
+    color: 'white',
+    fontSize: 28,
+    marginBottom: 25,
   },
-  subtitle: {
-    color: '#9ca3af',
-    marginTop: 12,
-    fontSize: 16,
+  button: {
+    backgroundColor: '#38bdf8',
+    padding: 16,
+    borderRadius: 12,
+  },
+  buttonText: {
+    color: '#101827',
+    fontWeight: 'bold',
   },
 });
