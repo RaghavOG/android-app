@@ -21,8 +21,6 @@ import { useTheme } from '@/theme/use-theme';
 
 SplashScreen.preventAutoHideAsync();
 
-export const unstable_settings = { anchor: '(tabs)' };
-
 export default function RootLayout() {
   const theme = useTheme();
   const onboarded = useSettings((s) => s.onboarded);

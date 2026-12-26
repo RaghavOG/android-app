@@ -8,7 +8,7 @@ import { AppText } from '@/components/ui/text';
 import { useToast } from '@/features/ui/toast-store';
 import { formatDay, formatTime, type DayKey } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
-import { alpha, Radius, Space } from '@/theme/tokens';
+import { Radius, Space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { isOverdue } from '../logic';
@@ -63,7 +63,7 @@ export function TaskRow({ task, today }: { task: Task; today: DayKey }) {
         onPress={() => router.push({ pathname: '/task/[id]', params: { id: task.id } })}
         style={[
           styles.row,
-          { backgroundColor: theme.surface, borderColor: overdue ? alpha(theme.danger, 0.4) : theme.line },
+          { backgroundColor: theme.surface, borderColor: overdue ? '#4D2626' : theme.raised },
         ]}>
         <Check done={done} label={`Complete ${task.title}`} onToggle={() => toggle(task.id)} />
         <View style={styles.body}>

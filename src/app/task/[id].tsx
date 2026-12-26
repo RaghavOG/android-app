@@ -15,11 +15,12 @@ import { deleteWithUndo } from '@/features/tasks/components/task-row';
 import { isOverdue } from '@/features/tasks/logic';
 import { useTasks } from '@/features/tasks/store';
 import { CATEGORY_META, PRIORITY_META } from '@/features/tasks/types';
+import { useNow } from '@/hooks/use-now';
 import { formatDay, formatDuration, formatTime, toDayKey } from '@/lib/date';
 import { MaxWidth, Radius, Space } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
-const back = () => (router.canGoBack() ? router.back() : router.replace('/'));
+const back = () => (router.canGoBack() ? router.back() : router.replace('/tasks'));
 
 export default function TaskDetail() {
   const theme = useTheme();
@@ -29,7 +30,7 @@ export default function TaskDetail() {
   const toggle = useTasks((s) => s.toggle);
   const toggleSubtask = useTasks((s) => s.toggleSubtask);
   const sessions = useFocus((s) => s.sessions);
-  const today = toDayKey(Date.now());
+  const today = toDayKey(useNow(60_000));
 
   const focused = sessions.filter((s) => s.taskId === id).reduce((sum, s) => sum + s.minutes, 0);
 

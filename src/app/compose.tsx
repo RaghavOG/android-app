@@ -12,6 +12,7 @@ import { Calendar } from '@/features/tasks/components/calendar';
 import { parseTags, TITLE_MAX, validateDraft, type DraftErrors } from '@/features/tasks/logic';
 import { useTasks } from '@/features/tasks/store';
 import { CATEGORIES, CATEGORY_META, PRIORITIES, PRIORITY_META, type TaskDraft } from '@/features/tasks/types';
+import { useNow } from '@/hooks/use-now';
 import { addDays, formatDay, formatTime, toDayKey } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
 import { createId } from '@/lib/id';
@@ -23,7 +24,7 @@ const TIMES = ['09:00', '12:00', '15:00', '18:00', '21:00'];
 export default function Compose() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const today = toDayKey(Date.now());
+  const today = toDayKey(useNow(60_000));
   const { id } = useLocalSearchParams<{ id?: string }>();
   const existing = useTasks((s) => s.tasks.find((t) => t.id === id));
 
@@ -60,7 +61,7 @@ export default function Compose() {
     setStep('');
   };
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const close = () => (router.canGoBack() ? router.back() : router.replace('/tasks'));
 
   const save = () => {
     const pending = step.trim() ? [{ id: createId(), title: step.trim(), done: false }] : [];
