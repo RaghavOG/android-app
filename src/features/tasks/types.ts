@@ -23,6 +23,19 @@ export const CATEGORY_META: Record<Category, { label: string; color: string }> =
 
 export type Subtask = { id: string; title: string; done: boolean };
 
+export type Attachment = {
+  id: string;
+  kind: 'photo' | 'file' | 'location';
+  name: string;
+  /** Local copy of a photo or file. */
+  uri?: string;
+  mimeType?: string;
+  latitude?: number;
+  longitude?: number;
+  /** Set once the file has been uploaded to the server. */
+  remoteId?: string;
+};
+
 export type Task = {
   id: string;
   title: string;
@@ -34,6 +47,7 @@ export type Task = {
   /** `HH:mm`, only meaningful when `due` is set. */
   time: string | null;
   subtasks: Subtask[];
+  attachments?: Attachment[];
   createdAt: number;
   completedAt: number | null;
 };

@@ -8,6 +8,7 @@ import { Ambient } from '@/components/ui/ambient';
 import { Button, IconButton } from '@/components/ui/controls';
 import { EmptyState } from '@/components/ui/empty-state';
 import { AppText } from '@/components/ui/text';
+import { Attachments } from '@/features/attachments/attachments';
 import { useFocus } from '@/features/focus/store';
 import { Check } from '@/features/tasks/components/check';
 import { PriorityMark } from '@/features/tasks/components/priority-mark';
@@ -125,6 +126,8 @@ export default function TaskDetail() {
                   ))}
                 </View>
               )}
+
+              <Attachments taskId={task.id} items={task.attachments ?? []} />
 
               <View style={styles.actions}>
                 <Button

@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware';
 import { createId } from '@/lib/id';
 import { storage } from '@/lib/storage';
 
-import type { Task, TaskDraft } from './types';
+import type { Attachment, Task, TaskDraft } from './types';
 
 type TasksState = {
   tasks: Task[];
@@ -15,6 +15,7 @@ type TasksState = {
   toggle: (id: string) => void;
   toggleSubtask: (taskId: string, subtaskId: string) => void;
   remove: (id: string) => void;
+  setAttachments: (taskId: string, next: (current: Attachment[]) => Attachment[]) => void;
   restore: () => void;
   dismissDeleted: () => void;
   replaceAll: (tasks: Task[]) => void;
@@ -50,6 +51,10 @@ export const useTasks = create<TasksState>()(
                 }
               : t,
           ),
+        })),
+      setAttachments: (taskId, next) =>
+        set((s) => ({
+          tasks: s.tasks.map((t) => (t.id === taskId ? { ...t, attachments: next(t.attachments ?? []) } : t)),
         })),
       remove: (id) =>
         set({

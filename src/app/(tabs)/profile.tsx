@@ -7,8 +7,11 @@ import { Press } from '@/components/ui/press';
 import { Screen } from '@/components/ui/screen';
 import { Sheet } from '@/components/ui/sheet';
 import { AppText } from '@/components/ui/text';
+import { CloudSection } from '@/features/cloud/cloud-section';
 import { createDemoData } from '@/features/demo';
 import { useFocus } from '@/features/focus/store';
+import { PushSection } from '@/features/push/push-section';
+import { notificationsSupported, requestNotificationPermission } from '@/features/notifications/notifications';
 import { useSettings } from '@/features/settings/store';
 import { useTasks } from '@/features/tasks/store';
 import { useToast } from '@/features/ui/toast-store';
@@ -46,6 +49,15 @@ export default function Profile() {
     set({ name: name.trim(), role: role.trim() });
     haptic.success();
     setEditing(false);
+  };
+
+  const toggleNotification = async (key: 'reminders' | 'dailyNudge', value: boolean) => {
+    if (value && !(await requestNotificationPermission())) {
+      haptic.warning();
+      useToast.getState().show({ message: 'Allow notifications for NEXUS in system settings.' });
+      return;
+    }
+    set({ [key]: value });
   };
 
   const runConfirmed = () => {
@@ -132,6 +144,20 @@ export default function Profile() {
         </Row>
       </Panel>
 
+      {notificationsSupported && (
+        <>
+          <SectionHeader title="Notifications" />
+          <Panel>
+            <Row label="Task and timer reminders">
+              <Toggle label="Task and timer reminders" value={settings.reminders} onChange={(v) => toggleNotification('reminders', v)} />
+            </Row>
+            <Row label="Morning plan at 9:00" last>
+              <Toggle label="Morning plan at 9:00" value={settings.dailyNudge} onChange={(v) => toggleNotification('dailyNudge', v)} />
+            </Row>
+          </Panel>
+        </>
+      )}
+
       <SectionHeader title="App" />
       <Panel>
         <Row label="Daily task goal">
@@ -142,11 +168,14 @@ export default function Profile() {
         </Row>
       </Panel>
 
+      <CloudSection />
+      <PushSection />
+
       <SectionHeader title="Your data" />
       <View style={styles.data}>
         <Button label="Load sample data" icon={Sparkles} variant="ghost" onPress={() => setConfirm('demo')} />
         <Button label="Erase everything" icon={RotateCcw} variant="danger" onPress={() => setConfirm('reset')} />
-        <AppText variant="caption" tone="faint" style={styles.center}>NEXUS 1.0 · Stored only on this device</AppText>
+        <AppText variant="caption" tone="faint" style={styles.center}>NEXUS 1.0 · Stays on this device unless you back up</AppText>
       </View>
 
       <Sheet visible={editing} onClose={() => setEditing(false)} title="Edit profile">

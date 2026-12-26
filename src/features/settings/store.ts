@@ -17,6 +17,8 @@ export type Settings = {
   shortBreakMinutes: number;
   longBreakMinutes: number;
   dailyTaskGoal: number;
+  reminders: boolean;
+  dailyNudge: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -32,6 +34,8 @@ export const DEFAULT_SETTINGS: Settings = {
   shortBreakMinutes: 5,
   longBreakMinutes: 15,
   dailyTaskGoal: 5,
+  reminders: false,
+  dailyNudge: false,
 };
 
 type SettingsState = Settings & {

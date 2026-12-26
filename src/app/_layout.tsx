@@ -15,6 +15,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Boot } from '@/components/boot';
 import { Toast } from '@/components/toast';
 import { FocusEngine } from '@/features/focus/focus-engine';
+import { NotificationSync } from '@/features/notifications/notification-sync';
 import { useSettings } from '@/features/settings/store';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { useTheme } from '@/theme/use-theme';
@@ -58,6 +59,7 @@ export default function RootLayout() {
           </Stack.Protected>
         </Stack>
         <FocusEngine />
+        <NotificationSync />
         <Toast />
       </ThemeProvider>
     </GestureHandlerRootView>
