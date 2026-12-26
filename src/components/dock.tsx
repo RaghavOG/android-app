@@ -20,7 +20,7 @@ const ITEMS: Record<string, { label: string; icon: LucideIcon }> = {
 };
 
 /** Floating glass tab bar. It steps aside while a focus session is running. */
-export function Dock({ state, navigation }: BottomTabBarProps) {
+export function Dock({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const running = useFocus((s) => s.status === 'running');
@@ -45,8 +45,8 @@ export function Dock({ state, navigation }: BottomTabBarProps) {
                 accessibilityState={{ selected: focused }}
                 feedback="select"
                 onPress={() => {
-                  const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-                  if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
+                  const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+                  if (!focused && !event.defaultPrevented) navigateToTab(route.key);
                 }}
                 style={[styles.item, focused && { backgroundColor: theme.accent, paddingHorizontal: Space.lg }]}>
                 <Icon size={21} color={focused ? theme.accentInk : theme.textDim} strokeWidth={focused ? 2.4 : 1.8} />
