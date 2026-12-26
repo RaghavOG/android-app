@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# NEXUS: your personal command center
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A dark-first productivity app for Android and iOS, built with Expo and React Native.
 
-## Get started
+[**Download the latest APK**](https://github.com/RaghavOG/android-app/releases/latest)
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Command Center:** clock, today's priorities, task timeline and completion stats
+- **Tasks:** priorities, categories, tags, subtasks, due dates, search and filters
+- **Focus mode:** Pomodoro timer with an animated ring and session history
+- **Insights:** weekly charts, streaks and achievements
+- **Reminders:** task, timer and morning notifications
+- **Attachments:** camera, photos, files and location
+- **Cloud (optional):** backup, file upload and server-sent push, using your own server
 
-2. Start the app
+Your data stays on the phone unless you choose to back it up or upload it.
 
-   ```bash
-   npx expo start
-   ```
+## Install on Android
 
-In the output, you'll find options to open the app in a
+1. On your phone, open the [latest release](https://github.com/RaghavOG/android-app/releases/latest).
+2. Download the `.apk` file and open it.
+3. If Android asks, allow your browser to install unknown apps.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The downloadable APK has no server address, so cloud backup, upload and push are hidden.
+To use them, deploy your own server: see [docs/CLOUD.md](docs/CLOUD.md).
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Run from source
 
-## Get a fresh project
+Needs Node 22 or newer.
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Press `a` to open it on an Android emulator or scan the QR code with Expo Go.
+Push notifications do not work in Expo Go.
 
-### Other setup steps
+## Build an APK
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+With [EAS Build](https://docs.expo.dev/build/introduction/): `npx eas-cli@latest build -p android --profile preview`. Forks should first change
+`expo.android.package`, `expo.extra.eas` in `app.json`.
 
-## Learn more
+## Project layout
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/         screens and API routes (Expo Router)
+src/features/    tasks, focus, stats, notifications, attachments, cloud, push
+src/components/  shared UI
+src/server/      server-only code
+src/theme/       design tokens
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+To add a feature, put its logic in `src/features/<name>/`, its screen in `src/app/`,
+and reuse the components in `src/components/ui/`.
 
-## Join the community
+## Contributing
 
-Join our community of developers creating universal apps.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## License
+
+[MIT](LICENSE)

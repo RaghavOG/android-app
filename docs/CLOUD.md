@@ -55,7 +55,7 @@ Without it, the APK hides cloud backup, upload and push.
 
 Needs an APK on a real phone. It does not work in Expo Go or on the emulator.
 
-1. In `app.json`, set `expo.android.package` (for example `com.yourname.nexus`).
+1. The package name is `expo.android.package` in `app.json`. Forks should change it.
 2. At console.firebase.google.com, create a project and add an Android app with that package name.
 3. Download `google-services.json` into the project folder and set
    `expo.android.googleServicesFile` to `"./google-services.json"`.

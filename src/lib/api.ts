@@ -2,7 +2,8 @@
  * Where the API routes live. In development an empty base means "the dev server";
  * a release build needs EXPO_PUBLIC_API_URL set to the deployed server.
  */
-const base = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '') ?? (__DEV__ ? '' : null);
+// `||` so that an empty variable, as CI passes when none is set, counts as unset.
+const base = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '') || (__DEV__ ? '' : null);
 
 export const apiConfigured = base !== null;
 
